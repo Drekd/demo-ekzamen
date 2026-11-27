@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>Наши курсы</h1>
+    <div class="cards">
+        {% for course in courses %}
+            <div class="card">
+                {% if course.image %}
+                    <img src="{{ course.image.url }}" alt="{{ course.name }}">
+                {% else %}
+                    <div style="height: 150px; background: #eee; text-align: center; line-height: 150px; border-radius: 4px;">Нет фото</div>
+                {% endif %}
+                <h3>{{ course.name }}</h3>
+                <p>{{ course.description }}</p>
+                <p class="price">{{ course.price }} ₽</p>
+            </div>
+        {% empty %}
+            <p>Курсов пока нет (добавьте через админку).</p>
+        {% endfor %}
+    </div>
+{% endblock %}

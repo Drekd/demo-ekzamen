@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Водить.РФ</title>
+    <style>
+        @font-face {
+            font-family: 'Rubik';
+            src: url('{% static "someapp/Rubik-Regular.ttf" %}') format('truetype');
+            font-weight: normal;
+        }
+        @font-face {
+            font-family: 'Rubik';
+            src: url('{% static "someapp/Rubik-Bold.ttf" %}') format('truetype');
+            font-weight: bold;
+        }
+
+        body { font-family: 'Rubik', sans-serif; max-width: 900px; margin: 20px auto; padding: 0 15px; background: #f4f7f6; color: #333; }
+        header { border-bottom: 2px solid #0056b3; padding-bottom: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        header h2 { margin: 0; color: #0056b3; }
+        header a, header button { margin-right: 12px; color: #0056b3; text-decoration: none; font-weight: bold; }
+        header button { background: none; border: none; cursor: pointer; font: inherit; padding: 0; }
+        
+        .cards { display: flex; flex-wrap: wrap; gap: 15px; }
+        .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 15px; width: 260px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: transform 0.3s; }
+        .card:hover { transform: translateY(-5px); }
+        .card img { width: 100%; height: 150px; object-fit: cover; border-radius: 4px; margin-bottom: 10px; }
+        .card .price { color: #e67e22; font-weight: bold; font-size: 18px; }
+        
+        .errorlist { color: red; font-weight: bold; margin-bottom: 10px; }
+        input, select { width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: 'Rubik', sans-serif; }
+        button[type="submit"] { background: #0056b3; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-family: 'Rubik', sans-serif; }
+        
+        /* Слайдер Модуль 2 */
+        .slider { width: 100%; height: 250px; overflow: hidden; position: relative; margin-bottom: 20px; border-radius: 8px; background: #ddd; }
+        .slide { width: 100%; height: 100%; position: absolute; top: 0; left: 0; background-size: cover; background-position: center; opacity: 0; animation: slideAnim 12s infinite; }
+        .slide1 { background-image: url('{% static "someapp/slide1.jpg" %}'); animation-delay: 0s; }
+        .slide2 { background-image: url('{% static "someapp/slide2.jpg" %}'); animation-delay: 3s; }
+        .slide3 { background-image: url('{% static "someapp/slide3.jpg" %}'); animation-delay: 6s; }
+        .slide4 { background-image: url('{% static "someapp/slide4.jpg" %}'); animation-delay: 9s; }
+        
+        @keyframes slideAnim {
+            0% { opacity: 0; }
+            5% { opacity: 1; }
+            25% { opacity: 1; }
+            30% { opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+        /* Адаптив для смартфона 390x844 (по заданию) */
+        @media (max-width: 420px) {
+            body { padding: 0 10px; }
+            .card { width: 100%; }
+            header { flex-direction: column; align-items: flex-start; }
+            .slider { height: 180px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>Водить.РФ</h2>
+        <nav>
+            <a href="{% url 'main' %}">Курсы</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'create_request' %}">Оставить заявку</a>
+                <a href="{% url 'profile' %}">Личный кабинет</a>
+                <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit">Выйти</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Войти</a>
+                <a href="{% url 'register' %}">Регистрация</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

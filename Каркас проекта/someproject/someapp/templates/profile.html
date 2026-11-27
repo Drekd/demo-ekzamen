@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h2>Личный кабинет</h2>
+    
+    <div class="slider">
+        <div class="slide slide1"></div>
+        <div class="slide slide2"></div>
+        <div class="slide slide3"></div>
+        <div class="slide slide4"></div>
+    </div>
+
+    <p><a href="{% url 'create_request' %}">+ Создать заявку на обучение</a></p>
+    <h3>Мои заявки</h3>
+
+    {% for r in requests %}
+        <div class="card" style="width: 100%; margin-bottom: 15px; display: block;">
+            <p><strong>Транспорт:</strong> {{ r.transport }}</p>
+            <p><strong>Дата старта:</strong> {{ r.start_date|date:"d.m.Y" }}</p>
+            <p><strong>Оплата:</strong> {{ r.payment_method }}</p>
+            <p><strong>Статус:</strong> {{ r.status }}</p>
+            
+            {% if r.status == 'Обучение завершено' and not r.review %}
+                <a href="{% url 'add_review' r.id %}"><button style="margin-top: 10px; padding: 5px 10px;">Оставить отзыв</button></a>
+            {% elif r.review %}
+                <p><strong>Ваш отзыв:</strong> {{ r.review }}</p>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>Заявок пока нет.</p>
+    {% endfor %}
+{% endblock %}
