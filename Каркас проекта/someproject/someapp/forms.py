@@ -14,8 +14,10 @@ class UserWithPhoneCreationForm(UserCreationForm):
         username = self.cleaned_data.get('username')
         if len(username) < 6:
             raise forms.ValidationError("Логин должен содержать минимум 6 символов.")
-        if not username.isalnum():
-            raise forms.ValidationError("Логин должен содержать только латинские буквы и цифры.")
+            
+        if not username.isascii() or not username.isalnum():
+            raise forms.ValidationError("Логин должен содержать только латинские буквы и цифры (без пробелов и кириллицы).")
+            
         return username
 
 class RequestForm(forms.ModelForm):
